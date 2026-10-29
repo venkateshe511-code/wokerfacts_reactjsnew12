@@ -475,7 +475,10 @@ export function inferNormsForTest(
 
   if (isROM(name)) {
     const rn = romNorm(name).value;
-    return { unit: "deg", left: rn, right: rn, category: "rom" };
+    const isKneeFlexionExtension =
+      name.includes("knee") && name.includes("extension") && !name.includes("muscle");
+    const rightNorm = isKneeFlexionExtension ? 10 : rn;
+    return { unit: "deg", left: rn, right: rightNorm, category: "rom" };
   }
 
   // Generic strength fallback
